@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на маникюр | Салон красоты</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); /* Светлый нежный фон */
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            padding-bottom: 40px;
+        }
+        
+        .header-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.2);
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        /* Карточки прайса */
+        .price-card {
+            background: white;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            overflow: hidden;
+        }
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(118, 75, 162, 0.15);
+        }
+
+        .price-header {
+            background: #f8f9fa;
+            padding: 15px;
+            border-bottom: 2px solid #e9ecef;
+            font-weight: bold;
+            color: #555;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .price-list {
+            list-style: none;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 5px;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .service-name {
+            color: #333;
+        }
+
+        .service-cost {
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        /* Форма записи */
+        .booking-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 600px;            margin: 0 auto;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px 15px;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .admin-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .admin-link a {
+            color: #764ba2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head><body><!-- Шапка сайта -->
+    <div class="header-bg">
+        <div class="container">
+            <h1 class="main-title display-4">💅 Nail Studio</h1>
+            <p class="text-center lead">Профессиональный уход и стильный дизайн</p>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Секция Прайс-листа -->
+        <h2 class="section-title">Наши услуги</h2>
+        <div class="row mb-5 g-4">
+            <!-- Маникюр -->
+            <div class="col-md-4">
+                <div class="price-card">
+                    <div class="price-header">Маникюр</div>
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <span class="service-name">Комбинированный</span>
+                            <span class="service-cost">1 200 ₽</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="service-name">Аппаратный</span>
+                            <span class="service-cost">1 300 ₽</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="service-name">Японский (восстановление)</span>
+                            <span class="service-cost">1 500 ₽</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="service-name">Мужской</span>
+                            <span class="service-cost">1 000 ₽</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Покрытие -->
+            <div class="col-md-4">
+                <div class="price-card">
+                    <div class="price-header">Покрытие</div>
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <span class="service-name">Гель-лак (однотон)</span>
+                            <span class="service-cost">1 500 ₽</span>
+                        </li>
+                        <li class="price-item">                            <span class="service-name">Френч / Лунки</span>
+                            <span class="service-cost">1 800 ₽</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="service-name">Дизайн (1 ноготь)</span>
+                            <span class="service-cost">от 50 ₽</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="service-name">Укрепление гелем</span>
+                            <span class="service-cost">500 ₽</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Педикюр -->
+            <div class="col-md-4">
+                <div class="price-card">
+                    <div class="price-header">Педикюр</div>
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <span class="service-name">Обработка пальчиков</span>
+                            <span class="service-cost">1 700 ₽</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="service-name">Полный (с покрытием)</span>
+                            <span class="service-cost">2 200 ₽</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="service-name">Снятие чужого покрытия</span>
+                            <span class="service-cost">300 ₽</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="service-name">SPA-уход для стоп</span>
+                            <span class="service-cost">800 ₽</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div><!-- Форма записи -->
+        <h2 class="section-title">Онлайн-запись</h2>
+        <div class="booking-container">
+            <form method="POST" action="/">
+                <div class="mb-3">
+                    <label class="form-label">Ваше имя</label>
+                    <input type="text" name="name" class="form-control" placeholder="Например: Анна" required>
+                </div>
+                                <div class="mb-3">
+                    <label class="form-label">Телефон</label>
+                    <input type="tel" name="phone" class="form-control" placeholder="+7 (999) 000-00-00" required>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Дата</label>
+                        <input type="date" name="date" class="form-control" required>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Время</label>
+                        <input type="time" name="time" class="form-control" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-book">✨ Записаться</button>
+            </form>
+            
+            <div class="admin-link">
+                <a href="/admin">🔐 Вход для администратора</a>
+            </div>
+        </div>
+
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
